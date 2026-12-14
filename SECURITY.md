@@ -43,4 +43,3 @@ Two things that are not vulnerabilities:
   the log.
 - a miss caused by a rule you turned off with `enabled: false`, or by a custom rule file that
   replaced a built-in rule of the same name.
-*（内容由AI生成，仅供参考）*
