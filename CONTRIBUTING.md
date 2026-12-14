@@ -1,4 +1,4 @@
-# Contributing to SDM CLI
+# Contributing to Redact CLI
 
 Thanks for taking the time to send a patch. This file covers the parts that are not
 obvious from the code: how to get a working checkout, how to add a rule without touching
@@ -13,8 +13,8 @@ SDM targets Python 3.10 and newer. The CI matrix runs 3.10, 3.11 and 3.12 on Lin
 worth checking a second version locally if you touch anything in `sdm/engine.py`.
 
 ```console
-$ git clone https://github.com/Chrisschrub/sdm-cli.git
-$ cd sdm-cli
+$ git clone https://github.com/Chrisschrub/redact-cli.git
+$ cd redact-cli
 $ python -m venv .venv
 $ . .venv/bin/activate          # Windows: .venv\Scripts\activate
 $ python -m pip install -e ".[dev]"

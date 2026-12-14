@@ -1,4 +1,4 @@
-# SDM CLI - built-in rule set
+# Redact CLI - built-in rule set
 #
 # Every rule has five fields:
 #   name         unique identifier; a user rule with the same name overrides it

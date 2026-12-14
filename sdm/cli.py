@@ -1,4 +1,4 @@
-"""Command line interface for SDM CLI."""
+"""Command line interface for Redact CLI."""
 
 from __future__ import annotations
 

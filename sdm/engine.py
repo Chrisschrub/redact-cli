@@ -1,4 +1,4 @@
-"""Masking engine for SDM CLI.
+"""Masking engine for Redact CLI.
 
 The text is scanned exactly once: every match of every enabled rule is
 collected on the *original* text, overlapping matches are resolved by rule

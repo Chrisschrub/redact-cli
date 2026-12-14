@@ -87,5 +87,5 @@ set are functional end to end.
 - **Project scaffolding**: `pyproject.toml` (setuptools, runtime + `dev` extras),
   README, MIT license, changelog, Python `.gitignore`, linter configuration.
 
-[Unreleased]: https://github.com/Chrisschrub/sdm-cli/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Chrisschrub/sdm-cli/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Chrisschrub/redact-cli/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Chrisschrub/redact-cli/releases/tag/v0.1.0
