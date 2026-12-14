@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 70d0eec291cfd25c30a819b83a40e220_4fced38ef78211f1aa13525400ffa3eb
-    ReservedCode1: 5+GFKzEh1OEgIhmwD2swruEHfU5wVCSpajSdHoscB1av93lGK58uLvfm6JIBiUu77hKuy2Yo6bigclT7Kqiw+93h4s6uZes7ROtXzyBvnk0qVFyLTlFfclnM2S9mEI0IgUWeGk3NIKuLbT8h/7P5g1tc6hQL4IS1ytrWlNYRT4kNkSDz8juEMu9zrQU=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 70d0eec291cfd25c30a819b83a40e220_4fced38ef78211f1aa13525400ffa3eb
-    ReservedCode2: 5+GFKzEh1OEgIhmwD2swruEHfU5wVCSpajSdHoscB1av93lGK58uLvfm6JIBiUu77hKuy2Yo6bigclT7Kqiw+93h4s6uZes7ROtXzyBvnk0qVFyLTlFfclnM2S9mEI0IgUWeGk3NIKuLbT8h/7P5g1tc6hQL4IS1ytrWlNYRT4kNkSDz8juEMu9zrQU=
----
-
 # Security policy
 
 ## Supported versions
