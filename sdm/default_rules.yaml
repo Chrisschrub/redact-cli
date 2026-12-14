@@ -1,0 +1,87 @@
+# SDM CLI - built-in rule set
+#
+# Every rule has five fields:
+#   name         unique identifier; a user rule with the same name overrides it
+#   pattern      Python regular expression (compiled with re.MULTILINE)
+#   replacement  replacement template, \1 / \g<name> back-references allowed
+#   priority     higher wins when two matches overlap (default: 50)
+#   enabled      set to false to ship a rule that is switched off
+#   description  optional free-form documentation
+#
+# To customise a rule, copy it into your own rule file, keep the same `name`
+# and change whatever you need: it will replace the built-in entry.
+
+version: 1
+
+rules:
+  - name: private_key_block
+    description: PEM encoded private keys (RSA / EC / OpenSSH / ...) are masked as a whole
+    pattern: >-
+      -----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----
+    replacement: "[REDACTED_PRIVATE_KEY]"
+    priority: 100
+    enabled: true
+
+  - name: jwt_token
+    description: JSON Web Tokens (header.payload.signature)
+    pattern: >-
+      \beyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\b
+    replacement: "[REDACTED_JWT]"
+    priority: 95
+    enabled: true
+
+  - name: bearer_token
+    description: Bearer tokens taken from HTTP headers
+    pattern: >-
+      (?i)\bBearer\s+[A-Za-z0-9\-._~+/]{12,}=*
+    replacement: "Bearer [REDACTED_TOKEN]"
+    priority: 92
+    enabled: true
+
+  - name: api_key
+    description: api_key / secret_key / access_token assignments, including ENV_STYLE_API_KEY names
+    pattern: >-
+      (?i)(?<![A-Za-z0-9])((?:[A-Za-z0-9]+[_-])*?(?:api[_-]?key|secret[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret))(\s*[:=]\s*)(["'`]?)([^\s"'`,;]{3,})\3
+    replacement: '\1\2\3[REDACTED_API_KEY]\3'
+    priority: 90
+    enabled: true
+
+  - name: sk_style_key
+    description: bare sk- / sk-proj- / sk-ant- style keys with no key= label in front
+    pattern: >-
+      (?<![A-Za-z0-9_\-])sk-(?:(?:proj|ant|live|test|or)-)?[A-Za-z0-9_\-]{10,}
+    replacement: "[REDACTED_API_KEY]"
+    priority: 85
+    enabled: true
+
+  - name: password_assignment
+    description: "password= / passwd: / pwd= style assignments, including DB_PASSWORD style names"
+    pattern: >-
+      (?i)(?<![A-Za-z0-9])((?:[A-Za-z0-9]+[_-])*?(?:password|passwd|pwd|passphrase))(\s*[:=]\s*)(["'`]?)([^\s"'`,;]{4,})\3
+    replacement: '\1\2\3[REDACTED]\3'
+    priority: 90
+    enabled: true
+
+  - name: password_quoted
+    description: quoted passwords that contain whitespace, e.g. password="two words"
+    pattern: >-
+      (?i)(?<![A-Za-z0-9])((?:[A-Za-z0-9]+[_-])*?(?:password|passwd|pwd|passphrase))(\s*[:=]\s*)(["'])(?=[^"'\n]*\s)[^"'\n]*\3
+    replacement: '\1\2[REDACTED]'
+    priority: 91
+    enabled: true
+
+  - name: email
+    description: e-mail addresses
+    pattern: >-
+      [A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}
+    replacement: "[REDACTED_EMAIL]"
+    priority: 60
+    enabled: true
+
+  - name: ipv4
+    description: IPv4 addresses (version strings and out-of-range octets are left alone)
+    pattern: >-
+      (?<![0-9A-Za-z.])(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(?![0-9A-Za-z]|\.\d)
+    replacement: "[REDACTED_IP]"
+    priority: 50
+    enabled: true
