@@ -1,5 +1,10 @@
 # SDM CLI
 
+[![CI](https://github.com/Chrisschrub/sdm-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Chrisschrub/sdm-cli/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+
 **SDM** (Sensitive Data Masking) is a tiny, rule-driven command line tool that masks
 sensitive values — API keys, e-mail addresses, IPv4 addresses, JWTs, bearer tokens and
 password assignments — before you paste a log, a config dump or a diff anywhere public.
