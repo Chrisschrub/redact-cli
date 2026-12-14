@@ -1,0 +1,97 @@
+name: Bug report
+description: Something is masked wrongly, crashes, or is missed by an existing rule.
+title: "bug: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The fastest way to get this fixed is a reproducible sample:
+        the exact input, the command you ran, and the output you got. Replace any live
+        credential in the sample with an obviously fake one of the same shape.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before filing
+      options:
+        - label: I searched the existing issues and this is not a duplicate.
+          required: true
+        - label: I ran the latest version from the default branch.
+          required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: SDM version
+      description: Output of `sdm --version`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Python and OS
+      description: "Example: Python 3.11.8 on Windows 11, or 3.10.13 on Ubuntu 22.04."
+      placeholder: "Python 3.11.8 / Windows 11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command
+      options:
+        - sdm text
+        - sdm file
+        - sdm config
+        - python -m sdm (running from a checkout)
+    validations:
+      required: true
+
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The smallest text that still shows the problem.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+      description: What should have been masked, or why the current output is wrong.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output
+      description: Paste the full command line and everything it printed, including the exit code if it is non-zero.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: rules
+    attributes:
+      label: Effective rule set
+      description: |
+        Output of `sdm config --validate`. If you passed `--rules`, attach that file as well;
+        a rule that overwrites a built-in name is the usual cause of a missing mask.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Workarounds you found, or a guess at the cause.
+    validations:
+      required: false

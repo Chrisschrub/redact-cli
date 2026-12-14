@@ -1,0 +1,93 @@
+name: Rule request
+description: Ask for a built-in pattern that SDM does not mask yet.
+title: "rule: "
+labels: ["rule", "good first issue", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A rule request is the cheapest way to change SDM: one entry in
+        `sdm/default_rules.yaml`, one test, one line in the README table. Most of these
+        issues end up labelled `good first issue`, so a maintainer may implement it, or you
+        can send the pull request yourself following `CONTRIBUTING.md`.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before filing
+      options:
+        - label: I checked the built-in rules table in the README and this value is not covered.
+          required: true
+        - label: This is not a request to make an existing rule stricter or looser (open a bug report instead).
+          required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Suggested rule name
+      description: Lowercase, snake_case, used as the YAML `name` and the label in the hit report.
+      placeholder: "credit_card"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Cloud provider credentials
+        - Source control and CI tokens
+        - Payment and financial identifiers
+        - Personal identifiers
+        - Network addresses
+        - Internal business identifiers
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: samples
+    attributes:
+      label: Values that must be masked
+      description: Two or three fake-but-realistic samples per variant. Same shape as the real thing, no live credentials.
+      placeholder: |
+        4111111111111111
+        5500 0000 0000 0004
+        378282246310005
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: negatives
+    attributes:
+      label: Values that must not be masked
+      description: Near misses that look similar. These are what keep the pattern from shredding ordinary text.
+      placeholder: |
+        order 411111111111 expired
+        build 5500000000000004-a
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Format reference
+      description: Link to the specification or issuer documentation that defines the shape of the value.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Suggested priority
+      description: See the priority ranges in `CONTRIBUTING.md`. Higher wins when two rules match overlapping text.
+      options:
+        - "50-59 (generic shapes)"
+        - "60-79 (contextual identifiers)"
+        - "80-89 (structured identifiers)"
+        - "90-100 (credentials)"
+        - "Not sure"
+    validations:
+      required: true

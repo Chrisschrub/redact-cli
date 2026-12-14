@@ -1,0 +1,73 @@
+name: Feature request
+description: Propose a new command, option or behaviour.
+title: "feat: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for changes to the tool itself. If the request is only "mask this new
+        kind of value", file a rule request instead — that path is much shorter.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before filing
+      options:
+        - label: I searched the existing issues and this is not a duplicate.
+          required: true
+        - label: This is not a request for a new masking pattern (those go to "Rule request").
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the situation where the current behaviour is not enough. Concrete examples beat abstractions.
+      placeholder: |
+        I mask CI logs before pasting them into a ticket, but sdm file only writes whole files.
+        For a 200 MB log I have to copy it first.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: What the command should do, including the exact flag names if you have an opinion.
+      placeholder: |
+        `sdm file --stdout app.log` writes the masked content to stdout instead of a new file.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing flags, shell pipelines or external tools that get part of the way there.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI surface (commands, flags, output format)
+        - Engine (matching, priority resolution)
+        - Rules (loading, validation, merging)
+        - Packaging, CI or documentation
+    validations:
+      required: true
+
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Would this break existing usage?
+      description: Output format and exit codes are part of the interface; scripts depend on them.
+      options:
+        - "No, it is additive"
+        - "Yes, output or exit codes change"
+        - "Not sure"
+    validations:
+      required: true
