@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdm-cli"
+version = "0.1.0"
+description = "SDM - a tiny rule-driven CLI that masks sensitive data before you paste it anywhere."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "SDM CLI contributors" }]
+keywords = ["security", "privacy", "redaction", "masking", "secrets", "cli", "logs"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+dependencies = [
+    "click>=8.0",
+    "PyYAML>=5.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "mypy>=1.4",
+    "flake8>=6.0",
+    "ruff>=0.4",
+    "black>=23.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Chrisschrub/sdm-cli"
+Source = "https://github.com/Chrisschrub/sdm-cli"
+Issues = "https://github.com/Chrisschrub/sdm-cli/issues"
+Changelog = "https://github.com/Chrisschrub/sdm-cli/blob/main/CHANGELOG.md"
+
+[project.scripts]
+sdm = "sdm.cli:main"
+
+[tool.setuptools]
+packages = ["sdm"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+sdm = ["default_rules.yaml", "py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "yaml.*"
+ignore_missing_imports = true
